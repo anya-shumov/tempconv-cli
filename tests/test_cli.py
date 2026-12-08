@@ -22,6 +22,13 @@ class SingleValueTest(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("tempconv:", err.getvalue())
 
+    def test_rejects_out_of_range_precision(self):
+        err = io.StringIO()
+        with redirect_stderr(err):
+            code = main(["21C", "--to", "F", "--precision", "9"])
+        self.assertEqual(code, 2)
+        self.assertIn("precision", err.getvalue())
+
 
 class BatchFileTest(unittest.TestCase):
     def test_reads_and_writes_files(self):
